@@ -1,8 +1,8 @@
 # Meridian Terminal
 
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-Render-46E3B7?style=flat-square)](https://meridian-terminal.onrender.com/)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Render-46E3B7?style=flat-square)](https://meridian-terminal-gala.onrender.com/)
 
-**Live Terminal:** [https://meridian-terminal.onrender.com/](https://meridian-terminal.onrender.com/)
+**Live Terminal:** [https://meridian-terminal-gala.onrender.com/](https://meridian-terminal-gala.onrender.com/)
 
 A high-speed, zero-dependency multi-asset and global equities terminal powered by a Python 3 standard-library HTTP server and a lightweight vanilla JavaScript frontend.
 
