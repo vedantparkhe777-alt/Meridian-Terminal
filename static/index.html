@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MERIDIAN // Global Multi-Asset Fundamentals Terminal</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div id="app" class="terminal-shell">
+    <!-- TOP COMMAND BAR -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot" id="liveDot" title="Feed status"></span>
+        <span class="brand-name">MERIDIAN</span>
+        <span class="brand-tag">TERMINAL</span>
+      </div>
+
+      <div class="cmd-wrap">
+        <span class="cmd-prompt">&gt;</span>
+        <input
+          id="cmdInput"
+          type="text"
+          autocomplete="off"
+          spellcheck="false"
+          placeholder="Search ANY stock or index worldwide (SPX, NIFTY, NVDA, RELIANCE, 7203, SAP, VIX, BTC)... (/)"
+        />
+        <button id="cmdGoBtn" class="cmd-hint" type="button">GO</button>
+        <div id="cmdDropdown" class="cmd-dropdown hidden"></div>
+      </div>
+
+      <div class="topbar-right">
+        <div class="feed-meta" id="feedStatus">INIT...</div>
+        <div class="clocks" id="clocks">UTC --:--:--</div>
+        <button id="refreshBtn" class="btn-icon" title="Refresh Live Feeds (R)">&#x21bb; SYNC</button>
+        <button id="helpBtn" class="btn-icon" title="Keyboard Shortcuts (?)">? KEYS</button>
+      </div>
+    </header>
+
+    <!-- LIVE MULTI-ASSET TAPE -->
+    <div class="tape-bar" id="tapeBar" aria-label="Cross-asset market tape"></div>
+
+    <!-- DESK TABS + INSTANT FILTER STRIP -->
+    <nav class="desk-bar">
+      <div class="desk-tabs" id="deskTabs"></div>
+      <div class="filter-controls">
+        <input
+          id="wireSearch"
+          type="search"
+          placeholder="Filter wire or search global stocks..."
+          autocomplete="off"
+        />
+        <div class="pill-group" id="sentimentFilters">
+          <button class="pill active" data-sentiment="ALL">ALL</button>
+          <button class="pill" data-sentiment="BULLISH">BULL</button>
+          <button class="pill" data-sentiment="BEARISH">BEAR</button>
+          <button class="pill" data-impact="HIGH">HIGH IMPACT</button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- 3-PANE TERMINAL WORKSPACE -->
+    <main class="workspace">
+      <!-- LEFT PANE: CROSS-ASSET MATRIX / GLOBAL EQUITY SCREENER (EQS) -->
+      <section class="pane pane-left">
+        <div class="pane-header">
+          <span class="pane-title" id="leftPaneTitle">CROSS-ASSET MATRIX</span>
+          <span class="pane-sub" id="assetCountBadge">-- ASSETS</span>
+        </div>
+
+        <!-- IDX GLOBAL INDICES REGION BAR (VISIBLE ON IDX DESK) -->
+        <div id="idxBar" class="idx-bar hidden">
+          <button class="pill active" data-region="ALL">ALL WORLD</button>
+          <button class="pill" data-region="Americas">AMERICAS</button>
+          <button class="pill" data-region="Europe">EUROPE</button>
+          <button class="pill" data-region="Asia-Pacific">ASIA-PAC</button>
+          <button class="pill" data-region="Middle East & Africa">MEA</button>
+          <button class="pill" data-region="Vol & Global">VOL &amp; GLOBAL</button>
+        </div>
+
+        <!-- EQS GLOBAL STOCK SCREENER CONTROLS (VISIBLE ON EQ DESK) -->
+        <div id="eqsBar" class="eqs-bar hidden">
+          <select id="eqsInstrument" title="Equity Universe Scope">
+            <option value="stock">PRIMARY STOCKS (49K+)</option>
+            <option value="all_eq">STOCKS + ADRs (109K+)</option>
+            <option value="fund">ETFs &amp; FUNDS (37K+)</option>
+            <option value="all">ALL LISTINGS (147K+)</option>
+          </select>
+          <select id="eqsCountry" title="Filter by Country / Market">
+            <option value="ALL">ALL COUNTRIES</option>
+            <option value="United States">United States</option>
+            <option value="India">India (NSE/BSE)</option>
+            <option value="United Kingdom">UK (LSE)</option>
+            <option value="Germany">Germany (XETR)</option>
+            <option value="France">France (Euronext)</option>
+            <option value="Japan">Japan (TSE)</option>
+            <option value="China">China (SSE/SZSE)</option>
+            <option value="Hong Kong">Hong Kong (HKEX)</option>
+            <option value="Taiwan">Taiwan (TWSE)</option>
+            <option value="South Korea">South Korea (KRX)</option>
+            <option value="Canada">Canada (TSX)</option>
+            <option value="Australia">Australia (ASX)</option>
+            <option value="Switzerland">Switzerland (SIX)</option>
+            <option value="Netherlands">Netherlands (AEX)</option>
+            <option value="Singapore">Singapore (SGX)</option>
+            <option value="Sweden">Sweden (OMX)</option>
+            <option value="Brazil">Brazil (B3)</option>
+            <option value="Mexico">Mexico (BMV)</option>
+            <option value="Saudi Arabia">Saudi Arabia</option>
+            <option value="South Africa">South Africa (JSE)</option>
+          </select>
+          <select id="eqsSort" title="Sort Global Universe">
+            <option value="market_cap_basic:desc">TOP MKT CAP</option>
+            <option value="change:desc">24H GAINERS</option>
+            <option value="change:asc">24H LOSERS</option>
+            <option value="price_earnings_ttm:asc">LOWEST P/E</option>
+            <option value="return_on_equity:desc">HIGHEST ROE</option>
+            <option value="total_revenue_yoy_growth_ttm:desc">REV GROWTH</option>
+            <option value="dividends_yield_current:desc">DIV YIELD</option>
+            <option value="volume:desc">TOP VOLUME</option>
+          </select>
+          <select id="eqsSector" title="Filter by Sector">
+            <option value="ALL">ALL SECTORS</option>
+            <option value="Electronic Technology">Technology HW</option>
+            <option value="Technology Services">Software &amp; Cloud</option>
+            <option value="Finance">Financials</option>
+            <option value="Energy Minerals">Energy</option>
+            <option value="Health Technology">Healthcare</option>
+            <option value="Consumer Non-Durables">Consumer Staples</option>
+            <option value="Retail Trade">Retail</option>
+            <option value="Producer Manufacturing">Industrials</option>
+            <option value="Utilities">Utilities</option>
+          </select>
+        </div>
+
+        <div class="table-head">
+          <span>SYMBOL / EXCHANGE</span>
+          <span class="right">SPOT</span>
+          <span class="right">24H</span>
+          <span class="right">MCAP / DRIVER</span>
+        </div>
+        <div class="pane-scroll" id="assetMatrix"></div>
+      </section>
+
+      <!-- CENTER PANE: BREAKING FUNDAMENTALS WIRE -->
+      <section class="pane pane-center">
+        <div class="pane-header">
+          <span class="pane-title">FUNDAMENTALS WIRE <span class="badge-live" id="wireCountBadge">0</span></span>
+          <span class="pane-sub">J/K NAV &bull; ENTER INSPECT</span>
+        </div>
+        <div class="pane-scroll" id="newsWire"></div>
+      </section>
+
+      <!-- RIGHT PANE: DEEP FUNDAMENTALS & DESK ANALYTICS -->
+      <section class="pane pane-right">
+        <div class="pane-header">
+          <span class="pane-title" id="inspectorTitle">ASSET DEEP DIVE</span>
+          <div class="subtab-group" id="inspectorTabs">
+            <button class="subtab active" data-view="asset">DES / FA</button>
+            <button class="subtab" data-view="curve">YIELD CURVE</button>
+            <button class="subtab" data-view="housing">HOUSING</button>
+            <button class="subtab" data-view="calendar">ECO CAL</button>
+          </div>
+        </div>
+        <div class="pane-scroll" id="inspectorBody"></div>
+      </section>
+    </main>
+
+    <!-- STATUS FOOTER -->
+    <footer class="statusbar">
+      <span>DESK: <strong id="statusDesk">ALL ASSETS</strong></span>
+      <span>SELECTED: <strong id="statusAsset">NVDA</strong></span>
+      <span>UNIVERSE: <strong id="statusUniverse">49,000+ GLOBAL EQUITIES + MULTI-ASSET</strong></span>
+      <span>KEYS: <b>1-8</b> DESKS &bull; <b>/</b> SEARCH WORLD &bull; <b>J/K</b> WIRE &bull; <b>R</b> SYNC &bull; <b>?</b> HELP</span>
+      <span class="right" id="statusLatency">UI &lt;1ms</span>
+    </footer>
+  </div>
+
+  <!-- HELP MODAL -->
+  <div id="helpModal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <span>MERIDIAN TERMINAL // COMMANDS &amp; SHORTCUTS</span>
+        <button id="closeHelpBtn" class="btn-icon">ESC</button>
+      </div>
+      <div class="modal-body grid-2">
+        <div>
+          <h4>KEYBOARD SHORTCUTS</h4>
+          <ul class="key-list">
+            <li><kbd>/</kbd> or <kbd>Ctrl+K</kbd> Search Any Stock in the World</li>
+            <li><kbd>1</kbd> – <kbd>8</kbd> Switch Asset Desk Instantly</li>
+            <li><kbd>J</kbd> / <kbd>K</kbd> Next / Previous Headline</li>
+            <li><kbd>Enter</kbd> Open Linked Asset in Inspector</li>
+            <li><kbd>R</kbd> Force Live RSS &amp; Quote Sync</li>
+            <li><kbd>?</kbd> Toggle This Reference</li>
+            <li><kbd>Esc</kbd> Clear Filter / Close Modal</li>
+          </ul>
+        </div>
+        <div>
+          <h4>BLOOMBERG-STYLE COMMANDS</h4>
+          <ul class="key-list">
+            <li><code>IDX</code> / <code>SPX</code> / <code>NIFTY</code> / <code>VIX</code> Global Market Indices</li>
+            <li><code>AAPL</code> / <code>RELIANCE</code> / <code>7203</code> / <code>SAP</code> Any Global Stock or ETF</li>
+            <li><code>EQ</code> / <code>EQS</code> Global Equity Screener (147K+ Listings)</li>
+            <li><code>TOP</code> All-Asset Executive Desk</li>
+            <li><code>CMDTY</code> / <code>WTI</code> / <code>GOLD</code> Commodities &amp; Balances</li>
+            <li><code>CRYP</code> / <code>BTC</code> / <code>ETH</code> Crypto &amp; On-Chain</li>
+            <li><code>FI</code> / <code>US10Y</code> / <code>CURVE</code> Bonds &amp; Yield Curve</li>
+            <li><code>RE</code> / <code>HOUSING</code> / <code>MTG30</code> Housing &amp; CRE</li>
+            <li><code>ECO</code> / <code>CAL</code> Macro Calendar &amp; FX</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
