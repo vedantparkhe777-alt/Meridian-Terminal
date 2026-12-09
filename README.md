@@ -1,5 +1,9 @@
 # Meridian Terminal
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Render-46E3B7?style=flat-square)](https://meridian-terminal.onrender.com/)
+
+**Live Terminal:** [https://meridian-terminal.onrender.com/](https://meridian-terminal.onrender.com/)
+
 A high-speed, zero-dependency multi-asset and global equities terminal powered by a Python 3 standard-library HTTP server and a lightweight vanilla JavaScript frontend.
 
 Meridian Terminal aggregates live multi-asset news feeds, global equity fundamentals across 49,000+ primary listed companies, worldwide market indices, multi-timeframe interactive charts, and official SEC EDGAR XBRL financial statements without requiring any third-party Python packages or API keys.
@@ -36,53 +40,4 @@ meridian-terminal/
 
 ## Quick Start (Local)
 
-**Prerequisites:** Python 3.10+
-
-1. **Clone the repository:**
-   ```bash
-   git clone [https://github.com/](https://github.com/)<your-username>/meridian-terminal.git
-   cd meridian-terminal
-   ```
-
-2. **Start the server:**
-   ```bash
-   python server.py
-   ```
-
-3. **Open the terminal:**
-   Navigate to `http://127.0.0.1:8765` (or the port configured via `PORT` / `MERIDIAN_PORT`).
-
----
-
-## Deployment (Render)
-
-1. Push the repository to GitHub.
-2. Create a new **Web Service** on [Render](https://render.com) connected to your repository.
-3. Configure the service:
-   - **Runtime:** Python 3
-   - **Build Command:** `pip install -r requirements.txt`
-   - **Start Command:** `python server.py`
-4. Deploy and verify health at `/api/health`.
-
----
-
-## API Endpoints
-
-| Endpoint | Method | Description |
-| :--- | :--- | :--- |
-| `/api/health` | `GET` | Service health check and server timestamp |
-| `/api/news` | `GET` | Aggregated multi-asset news feed (`?category=all\|stocks\|macro\|bonds\|commodities\|crypto\|housing`) |
-| `/api/quotes` | `GET` | Live spot quotes for core benchmarks, commodities, yields, and crypto |
-| `/api/stocks/universe` | `GET` | Global equity screener (`?country=&sector=&sort=&order=&offset=&limit=`) |
-| `/api/stocks/search` | `GET` | Worldwide ticker and company search (`?q=&limit=`) |
-| `/api/stock/detail` | `GET` | Full equity fundamentals, 1Y chart, news, and SEC EDGAR financials (`?sym=`) |
-| `/api/stock/chart` | `GET` | Multi-timeframe OHLC/close series (`?sym=&exchange=&range=1d\|1mo\|3mo\|1y\|5y`) |
-| `/api/indices` | `GET` | Global market indices and valuation metrics (`?region=ALL`) |
-| `/api/index/detail` | `GET` | Index valuation breakdown, chart, and headlines (`?sym=&range=`) |
-
----
-
-## Disclaimer
-
-This software is provided for informational and educational research purposes only and does not constitute financial or investment advice. Market data is sourced from public feeds and may be delayed.
-````[cite: 1, 2]
+**Prerequisites:** Python 3
